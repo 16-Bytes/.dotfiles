@@ -1,0 +1,31 @@
+#!/bin/sh
+
+# Power/logout menu. Click to show shutdown/restart/logout options.
+
+power_menu() {
+    choice="$(echo -e "󰚥 Shutdown\n󰑓 Restart\n Logout" | dmenu -g 1 -l 3 -p "Power Options:")"
+
+    case "$choice" in
+        "󰚥 Shutdown")
+            confirm="$(echo -e "Yes\nNo" | dmenu -g 2 -l 1 -p "Shutdown now?")"
+            [ "$confirm" = "Yes" ] && shutdown -h now
+            ;;
+        "󰑓 Restart")
+            confirm="$(echo -e "Yes\nNo" | dmenu -g 2 -l 1 -p "Restart now?")"
+            [ "$confirm" = "Yes" ] && reboot
+            ;;
+        " Logout")
+            confirm="$(echo -e "Yes\nNo" | dmenu -g 2 -l 1 -p "Logout (kill dwm)?")"
+            [ "$confirm" = "Yes" ] && pkill dwm
+            ;;
+        *) exit 0 ;;
+    esac
+}
+
+case $BLOCK_BUTTON in
+    1) power_menu ;;
+    3) notify-send "⏻ Power module" "• Left click: open power menu" ;;
+    6) setsid -f st -e vim "$0" ;;
+esac
+
+echo "⏻ "
